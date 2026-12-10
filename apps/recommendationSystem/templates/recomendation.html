@@ -1,0 +1,81 @@
+
+{% extends 'wrapper.html' %}
+{% load static %}
+{% block head_custom_styles %}
+<link rel="stylesheet" href="{% static 'scss/recomendation_style.scss' %}" type="text/x-scss">
+{% endblock %}
+{% block body %}
+
+<div class="container">
+    <h1>Рекомендовані для вас медіапродукти</h1>
+
+    {% if recommendations %}
+
+        {% if is_fallback %}
+            <div class="recommendation-notice fallback-notice">
+                <strong>
+                    ⓘ Рекомендації на основі популярності
+                </strong>
+                <p>
+                    Наразі недостатньо інформації про ваші
+                    вподобання. Оцінюйте медіапродукти,
+                    щоб отримувати персоналізовані рекомендації.
+                </p>
+            </div>
+        {% else %}
+            <div class="recommendation-notice personalized-notice">
+                ✦ Підібрано на основі ваших уподобань
+            </div>
+        {% endif %}
+
+        <section>
+            <div class="cards">
+                {% for item in recommendations %}
+                    <div class="card">
+                        <div class="thumbnail">
+                            {% if item.work.get_image %}
+                                <img
+                                    src="{{ item.work.get_image }}"
+                                    alt="{{ item.work.get_title }}"
+                                    style="width: 100%; height: 100%;">
+                            {% else %}
+                                <div class="placeholder">
+                                    No Image
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="title-wrapper">
+                            <p class="title"
+                               title="{{ item.work.get_title }}">
+                                <a href="{{ item.work.get_absolute_url }}">
+                                    {{ item.work.get_title }}
+                                </a>
+                            </p>
+                        </div>
+
+                        {% if not is_fallback and item.predicted_rating != None %}
+                            <div class="predicted-rating">
+                                <span class="rating-label">
+                                    Прогнозована оцінка
+                                </span>
+                                <span class="rating-value">
+                                    <span class="rating-star">★</span>
+                                    {{ item.predicted_rating|floatformat:2 }}
+                                    <span class="rating-max">/ 10</span>
+                                </span>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+    {% else %}
+        <h2>
+            На даний момент рекомендацій немає.
+        </h2>
+    {% endif %}
+</div>
+
+{% endblock %}

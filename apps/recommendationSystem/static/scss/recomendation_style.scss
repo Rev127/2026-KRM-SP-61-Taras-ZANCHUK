@@ -1,0 +1,91 @@
+
+/* Загальний інформаційний блок */
+
+.recommendation-notice {
+    max-width: 900px;
+    margin: 15px auto 20px;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.recommendation-notice p {
+    margin: 6px 0 0;
+}
+
+
+/* Повідомлення про персоналізовані рекомендації */
+
+.personalized-notice {
+    background-color: rgba(46, 204, 140, 0.08);
+    color: #a7e8ce;
+    text-align: center;
+    border: 1px solid rgba(46, 204, 140, 0.25);
+}
+
+
+/* Повідомлення про резервний механізм */
+
+.fallback-notice {
+    background-color: rgba(241, 196, 15, 0.08);
+    border-left: 3px solid #d4b44c;
+    color: #e5d7a0;
+}
+
+.fallback-notice strong {
+    color: #f0d675;
+}
+
+
+/* Блок прогнозованої оцінки */
+
+.predicted-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    margin: 4px 5px 8px;
+    padding: 6px 3px;
+
+    background-color: rgba(0, 0, 0, 0.18);
+    border-radius: 4px;
+}
+
+.rating-label {
+    font-size: 10px;
+    color: #b5d5c9;
+    text-align: center;
+}
+
+.rating-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: #6ee7b7;
+}
+
+.rating-star {
+    color: #f4c542;
+    font-size: 14px;
+}
+
+.rating-max {
+    font-size: 11px;
+    font-weight: normal;
+    color: #a0c4b7;
+}
+
+
+/* Адаптація висоти картки */
+
+.cards .card {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+}
+
+.cards .card .predicted-rating {
+    margin-top: auto;
+}

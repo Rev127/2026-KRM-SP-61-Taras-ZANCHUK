@@ -1,0 +1,169 @@
+{% extends 'wrapper.html' %}
+{% load static %}
+{% block head_custom_styles %}
+<link rel="stylesheet" href="{% static 'mediaProducts/scss/work_style.scss' %}" type="text/x-scss">
+{% endblock %}
+{% block body %}
+
+
+<div class="container">
+    <div class="work-header">
+        <!-- Publication Image -->
+        <div>
+        <div class="work-image">
+            {% if work.get_image %}
+            <img src="{{ work.get_image }}" alt="{{ work.get_title }}"
+                 style="width: 100%; height: 100%;">
+            {% else %}
+            <div class="placeholder">Image not available</div>
+            {% endif %}
+        </div>
+                       {% if user.is_authenticated %}
+
+<form method="POST" action="{% url 'rate_work' work.get_link %}">
+    {% csrf_token %}
+
+    <fieldset class="starability-basic" style="width: 300px;">
+        <legend>Ваша оцінка:</legend>
+
+        {% for value in rating_values %}
+            <input
+                type="radio"
+                id="rating-{{ work.pk }}-{{ value }}"
+                name="rating"
+                value="{{ value }}"
+                {% if user_rating == value %}checked{% endif %}
+
+            >
+
+            <label
+                for="rating-{{ work.pk }}-{{ value }}"
+                title="{{ value }} з 10"
+            >
+                {{ value }}
+            </label>
+        {% endfor %}
+    </fieldset>
+
+    <button type="submit">
+        Зберегти оцінку
+    </button>
+</form>
+            {% endif %}
+            </div>
+
+        {% if messages %}
+            <div id="toast-message" class="toast-message">
+                {% for message in messages %}
+                    <p class="{{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="work-info">
+            <div class="work-title">
+                {% if user.is_authenticated %}
+                  <form method="POST" action="{% url 'work' link=work.get_link %}" class="bookmark-form">
+                    {% csrf_token %}
+                    {% if is_tracked %}
+                      <button class="bookmark-button" type="submit" name="action" value="untrack" data-description="Відстежується">
+                        <img src="/media/icons/bookmark_icon_filled.png" alt="Відстежується">
+                      </button>
+                    {% else %}
+                      <button class="bookmark-button" type="submit" name="action" value="track" data-description="Додати до відстеження">
+                        <img src="/media/icons/bookmark_icon_outline.png" alt="Додати до відстеження">
+                      </button>
+                    {% endif %}
+                  </form>
+                {% endif %}
+                <h1>{{ work.get_title }}</h1>
+              </div>
+            <h2>Жанри:</h2>
+            <div class="genres">
+                {% for genre in work.get_genres %}
+                <div class="genre" data-description="{{ genre.get_description }}">{{ genre.get_name }}</div>
+                {% endfor %}
+            </div>
+            <h2>Автор: {{ work.get_author.get_name }} (робочі роки: {{ work.get_author.get_work_years }})</h2>
+            <div class="author">
+                <p>{{ work.get_author.get_description }}</p>
+            </div>
+        </div>
+    </div>
+    <h2>Опис:</h2>
+    <div class="description">
+        <p>{{ work.get_description|safe }}</p>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Публікації</h1>
+    <!-- Publication Section -->
+    <section>
+    {% if publications.manga %}
+<div class="cards">
+    {% for manga in publications.manga %}
+    <div class="card">
+        <div class="thumbnail">
+            {% if manga.get_cover_image %}
+            <img src="{{ manga.get_cover_image }}" alt="{{ manga.get_title }}" style="width: 100%; height: 100%;">
+            {% else %}
+            <div class="placeholder">No Image</div>
+            {% endif %}
+        </div>
+        <div class="title-wrapper">
+            <p class="title" title="{{ manga.get_title }}">
+                <a href="{% url 'publication' publication_type='manga' link=manga.get_link %}">Манга</a>
+            </p>
+        </div>
+    </div>
+    {% endfor %}
+{% endif %}
+
+{% if publications.novel %}
+    {% for novel in publications.novel %}
+    <div class="card">
+        <div class="thumbnail">
+            {% if novel.get_cover_image %}
+            <img src="{{ novel.get_cover_image }}" alt="{{ novel.get_title }}" style="width: 100%; height: 100%;">
+            {% else %}
+            <div class="placeholder">No Image</div>
+            {% endif %}
+        </div>
+        <div class="title-wrapper">
+            <p class="title" title="{{ novel.get_title }}">
+                <a href="{% url 'publication' publication_type='novel' link=novel.link %}">{{ novel.get_title }}</a>
+            </p>
+        </div>
+    </div>
+    {% endfor %}
+{% endif %}
+
+{% if publications.anime %}
+    {% for anime in publications.anime %}
+    <div class="card">
+        <div class="thumbnail">
+            {% if anime.get_cover_image %}
+            <img src="{{ anime.get_cover_image }}" alt="{{ anime.get_title }}" style="width: 100%; height: 100%;">
+            {% else %}
+            <div class="placeholder">No Image</div>
+            {% endif %}
+        </div>
+        <div class="title-wrapper">
+            <p class="title" title="{{ anime.get_title }}">
+                <a href="{% url 'publication' publication_type='anime' link=anime.link %}">Аніме</a>
+            </p>
+        </div>
+    </div>
+    {% endfor %}
+{% endif %}
+    </div>
+
+{% if not publications.manga and not publications.novel and not publications.anime %}
+<h3>Немає публікацій для цього твору</h3>
+{% endif %}
+
+    </section>
+</div>
+
+{% endblock %}

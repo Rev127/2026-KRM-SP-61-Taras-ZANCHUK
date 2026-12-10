@@ -1,0 +1,62 @@
+// _mixins.scss
+@mixin flex-custom($direction: row, $align_items: center, $justify_content: center, $gap: 0, $padding: 0) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: $align_items;
+  justify-content: $justify_content;
+  gap: $gap;
+  padding: $padding;
+}
+
+@mixin grid-custom($items_count: 5, $justify_content: center, $gap: 40px) {
+    display: grid;
+    grid-template-columns: repeat($items_count, auto);
+    gap: $gap;
+    justify-content: $justify_content;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@mixin rounded($radius: 20px) {
+  border-radius: $radius;
+}
+
+@mixin reference() {
+    a{
+        color: inherit;
+        text-decoration: none;
+    }
+}
+
+@mixin placeholder($color: $color-text) {
+  &::placeholder {
+    color: $color;
+    opacity: 0.7;
+  }
+}
+
+@mixin hover-underline($color: $color-success) {
+  &:hover {
+    color: $color;
+    text-decoration: underline;
+  }
+}
+
+@mixin tooltip($bg: $color-section-bg, $border: $color-header-bg) {
+  content: attr(data-description);
+  position: absolute;
+  top: 100%;
+  right: 0%;
+  transform: translateX(10px);
+  background-color: $bg;
+  color: $color-text;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 3px solid $border;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  z-index: 10;
+}
